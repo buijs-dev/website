@@ -1,9 +1,10 @@
 name: Pages
 
-# Builds the site and deploys it to GitHub Pages at https://buijs.dev/ (public/CNAME).
+# Builds the site and deploys it to GitHub Pages at https://buijs.dev/ (public/CNAME). It deploys from develop, the
+# default branch, so the site follows every merged change.
 on:
   push:
-    branches: [ master ]
+    branches: [ develop ]
   workflow_dispatch:
 
 permissions:
