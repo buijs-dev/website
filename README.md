@@ -1,5 +1,7 @@
 # Buijs.dev
 
+[![](https://img.shields.io/badge/Buijs-Software-blue)](https://buijs.dev/)
+
 Portfolio and blog of Gillian Buijs, built with [Astro](https://astro.build). English at `/`, Dutch at `/nl/`.
 
 The site wears Fondamenta, the style it shares with the Rialto, Fabrio and Stratastax sites. Fondamenta lives in its
