@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import FamilyBar from '@buijs-dev/fondamenta/components/FamilyBar.astro';
+import { contact } from '../data/site';
+import { localePath, otherLang, t, type Lang } from '../i18n/ui';
+
+interface Props {
+    lang: Lang;
+    title?: string;
+    description?: string;
+    /** Same page in the other language; defaults to the same path with or without /nl. */
+    alternate?: string;
+}
+
+const { lang, title, description = t(lang, 'site.description') } = Astro.props;
+const path = Astro.url.pathname;
+const stripped = path.replace(/^\/nl(\/|$)/, '/');
+const alternate = Astro.props.alternate ?? localePath(otherLang(lang), stripped);
+const fullTitle = title ? `${title} · Gillian Buijs` : 'Gillian Buijs · Software engineer';
+const canonical = new URL(path, Astro.site);
+const enUrl = new URL(lang === 'en' ? path : alternate, Astro.site);
+const nlUrl = new URL(lang === 'nl' ? path : alternate, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="nl" href={nlUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+        <link rel="alternate" type="application/rss+xml" title="Gillian Buijs" href={localePath(lang, '/rss.xml')} />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content={lang === 'nl' ? 'nl_NL' : 'en_GB'} />
+        <meta name="theme-color" content="#0f1218" />
+    </head>
+    <body>
+        <FamilyBar label={t(lang, 'family.label')} homeUrl={localePath(lang, '/')} />
+        <slot />
+        <footer class="footer field gutter">
+            <div class="wrap row">
+                <span class="name">Gillian Buijs</span>
+                <span class="links">
+                    <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                    <a href={contact.github}>GitHub</a>
+                    <a href={contact.linkedin}>LinkedIn</a>
+                    <a href={localePath(lang, '/rss.xml')}>{t(lang, 'footer.rss')}</a>
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>
+
+<style>
+    .footer {
+        padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px));
+        font-size: 15px;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+    }
+
+    .name {
+        font-family: var(--display);
+        font-stretch: var(--wide);
+        font-weight: 800;
+    }
+
+    .links {
+        display: flex;
+        gap: 8px 20px;
+        flex-wrap: wrap;
+    }
+
+    .links a {
+        color: var(--fsub);
+        text-decoration: none;
+    }
+
+    .links a:hover {
+        color: var(--fink);
+    }
+</style>

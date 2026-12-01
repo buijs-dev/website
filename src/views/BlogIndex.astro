@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PostList from '../components/PostList.astro';
+import { projects } from '../data/projects';
+import { t, type Lang } from '../i18n/ui';
+import { getPosts } from '../lib/posts';
+
+interface Props {
+    lang: Lang;
+}
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+const used = projects.filter((p) => posts.some((post) => post.data.project === p.id));
+---
+
+<Base lang={lang} title={t(lang, 'blog.title')} description={t(lang, 'blog.intro')}>
+    <PageHeader lang={lang} crumbs={[{ label: t(lang, 'blog.title') }]}>
+        <h1 class="display">{t(lang, 'blog.title')}</h1>
+        <p class="intro sub">{t(lang, 'blog.intro')}</p>
+    </PageHeader>
+    <main class="section gutter">
+        <div class="wrap">
+            {
+                used.length > 1 && (
+                    <div class="filters" role="group" data-filters>
+                        <button type="button" aria-pressed="true" data-filter="">
+                            {t(lang, 'blog.all')}
+                        </button>
+                        {used.map((p) => (
+                            <button type="button" aria-pressed="false" data-filter={p.id} class="chip" style={`--pc:${p.accent}`}>
+                                {p.name}
+                            </button>
+                        ))}
+                    </div>
+                )
+            }
+            <PostList lang={lang} posts={posts} empty={t(lang, 'home.noPosts')} />
+        </div>
+    </main>
+</Base>
+
+<style>
+    h1 {
+        font-size: clamp(56px, 10vw, 148px);
+    }
+
+    .intro {
+        font-size: 20px;
+        margin: 20px 0 0;
+    }
+
+    .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+    }
+
+    .filters button {
+        font: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: inherit;
+        background: none;
+        border: var(--rw) solid var(--rule);
+        border-radius: 999px;
+        padding: 8px 16px;
+        min-height: 40px;
+        cursor: pointer;
+    }
+
+    .filters button[aria-pressed='true'] {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+    }
+</style>
+
+<script>
+    const group = document.querySelector('[data-filters]');
+    group?.addEventListener('click', (e) => {
+        const button = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
+        if (!button) return;
+        const filter = button.dataset.filter;
+        for (const b of group.querySelectorAll('[data-filter]')) b.setAttribute('aria-pressed', String(b === button));
+        for (const li of document.querySelectorAll<HTMLElement>('[data-project]')) {
+            li.hidden = !!filter && li.dataset.project !== filter;
+        }
+    });
+</script>

@@ -1,0 +1,135 @@
+---
+// The field band at the top of every page except home: an optional stripe in a project's colours, navigation,
+// a breadcrumb trail, then the page's own heading.
+import Nav from './Nav.astro';
+import { localePath, t, type Lang } from '../i18n/ui';
+
+export interface Crumb {
+    label: string;
+    href?: string;
+}
+
+interface Props {
+    lang: Lang;
+    alternate?: string;
+    /** Path below home; the last crumb is the current page. */
+    crumbs?: Crumb[];
+    /** Three colours drawn as a stripe along the top, like the project's logo. */
+    stripe?: string[];
+}
+const { lang, alternate, crumbs = [], stripe } = Astro.props;
+const trail: Crumb[] = [{ label: t(lang, 'crumb.home'), href: localePath(lang, '/') }, ...crumbs];
+---
+
+<header class="head field">
+    {
+        stripe && (
+            <div class="stripe" aria-hidden="true">
+                {stripe.map((c) => (
+                    <i style={`background:${c}`} />
+                ))}
+            </div>
+        )
+    }
+    <div class="gutter inner">
+        <div class="wrap">
+            <Nav lang={lang} alternate={alternate} />
+            {
+                crumbs.length > 0 && (
+                    <nav class="crumbs" aria-label={t(lang, 'crumb.label')}>
+                        <ol>
+                            {trail.map((c, i) =>
+                                i < trail.length - 1 ? (
+                                    <li>
+                                        <a href={c.href}>{c.label}</a>
+                                    </li>
+                                ) : (
+                                    <li aria-current="page">{c.label}</li>
+                                ),
+                            )}
+                        </ol>
+                    </nav>
+                )
+            }
+            <div class="body"><slot /></div>
+        </div>
+    </div>
+</header>
+
+<style>
+    .stripe {
+        display: flex;
+        flex-direction: column;
+        height: 12px;
+    }
+
+    .stripe i:nth-child(1),
+    .stripe i:nth-child(3) {
+        flex: 4;
+    }
+
+    .stripe i:nth-child(2) {
+        flex: 1.4;
+    }
+
+    .inner {
+        padding-block: calc(20px + env(safe-area-inset-top, 0px)) clamp(40px, 6vw, 80px);
+    }
+
+    .stripe + .inner {
+        padding-top: 20px;
+    }
+
+    .crumbs {
+        margin-top: clamp(32px, 5vw, 64px);
+        font-size: 15px;
+    }
+
+    .crumbs ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .crumbs li {
+        color: var(--fsub);
+        white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .crumbs li + li::before {
+        content: '/';
+        margin: 0 10px;
+        color: var(--fsub);
+        opacity: 0.6;
+    }
+
+    .crumbs a {
+        color: var(--fsub);
+        text-decoration: none;
+    }
+
+    .crumbs a:hover {
+        color: var(--fink);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .crumbs [aria-current] {
+        color: var(--fink);
+        font-weight: 600;
+    }
+
+    .body {
+        margin-top: clamp(40px, 7vw, 96px);
+    }
+
+    .crumbs + .body {
+        margin-top: clamp(20px, 2.5vw, 32px);
+    }
+</style>

@@ -1,0 +1,12 @@
+---
+interface Props {
+    current: number;
+    total: number;
+    label?: string;
+}
+const { current, total, label } = Astro.props;
+---
+
+<span class="cells" role="img" aria-label={label ?? `Slice ${current} of ${total - 1}`}>
+    {Array.from({ length: total }, (_, i) => <i class={i <= current ? 'on' : ''} />)}
+</span>

@@ -1,0 +1,184 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { projectById } from '../data/projects';
+import { formatDate, localePath, otherLang, t, type Lang } from '../i18n/ui';
+import { getPosts, postUrl, readingMinutes, splitId, type Post } from '../lib/posts';
+
+interface Props {
+    lang: Lang;
+    post: Post;
+}
+const { lang, post } = Astro.props;
+const { Content } = await render(post);
+const project = post.data.project ? projectById(post.data.project) : undefined;
+const { slug } = splitId(post.id);
+const translation = (await getPosts(otherLang(lang))).find((p) => splitId(p.id).slug === slug);
+const alternate = translation ? postUrl(translation) : localePath(otherLang(lang), '/blog/');
+---
+
+<Base lang={lang} title={post.data.title} description={post.data.description} alternate={alternate}>
+    <PageHeader
+        lang={lang}
+        alternate={alternate}
+        crumbs={[{ label: t(lang, 'blog.title'), href: localePath(lang, '/blog/') }, { label: post.data.title }]}
+        stripe={project?.colors.slice(1)}
+    >
+        <div class="meta sub">
+            {
+                project && (
+                    <a class="chip" href={localePath(lang, `/work/${project.id}/`)} style={`--pc:${project.accent}`}>
+                        {project.name}
+                    </a>
+                )
+            }
+            <time datetime={post.data.date.toISOString()}>{formatDate(lang, post.data.date)}</time>
+            <span>{readingMinutes(post)} min</span>
+            {translation && <a href={alternate} hreflang={otherLang(lang)}>{t(lang, 'blog.translation')}</a>}
+        </div>
+        <h1>{post.data.title}</h1>
+        <p class="lede sub">{post.data.description}</p>
+    </PageHeader>
+
+    <main class="section gutter">
+        <article class="prose wrap">
+            <Content />
+        </article>
+
+        {
+            project && (
+                <aside class="wrap more" style={`--pc:${project.accent}`}>
+                    <p class="sub">
+                        {t(lang, 'blog.more')} {project.name}
+                    </p>
+                    <a class="display name" href={localePath(lang, `/work/${project.id}/`)}>
+                        {project.name}
+                    </a>
+                    <p>{project.tagline[lang]}</p>
+                    <a class="arrow-link" href={project.url}>
+                        {project.host} ↗
+                    </a>
+                </aside>
+            )
+        }
+    </main>
+</Base>
+
+<style>
+    .meta {
+        display: flex;
+        gap: 8px 20px;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .meta a {
+        color: var(--fink);
+    }
+
+    h1 {
+        font-size: clamp(36px, 5.6vw, 76px);
+        font-weight: 850;
+        max-width: 20ch;
+    }
+
+    .lede {
+        font-size: 21px;
+        max-width: 52ch;
+        margin: 20px 0 0;
+    }
+
+    .prose {
+        max-width: 72ch;
+        margin-inline: 0 auto;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    @media (min-width: 1100px) {
+        .prose {
+            margin-left: max(0px, calc((100% - var(--max)) / 2));
+        }
+    }
+
+    .prose :global(h2) {
+        font-size: 30px;
+        margin: 1.8em 0 0.6em;
+    }
+
+    .prose :global(h3) {
+        font-size: 22px;
+        margin: 1.6em 0 0.5em;
+    }
+
+    .prose :global(a) {
+        text-underline-offset: 3px;
+    }
+
+    .prose :global(pre) {
+        overflow-x: auto;
+        padding: 18px 20px;
+        border-radius: 8px;
+        background: var(--code-bg) !important;
+        font: 14.5px/1.6 var(--mono);
+        border: 1px solid var(--rule);
+    }
+
+    .prose :global(:not(pre) > code) {
+        font: 0.88em var(--mono);
+        background: var(--code-bg);
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+    }
+
+    .prose :global(img) {
+        border-radius: 8px;
+        height: auto;
+    }
+
+    .prose :global(blockquote) {
+        margin: 1.5em 0;
+        padding-left: 20px;
+        border-left: 3px solid var(--ink);
+        color: var(--sub);
+    }
+
+    .prose :global(table) {
+        display: block;
+        overflow-x: auto;
+        border-collapse: collapse;
+        font-size: 16px;
+    }
+
+    .prose :global(th),
+    .prose :global(td) {
+        border-bottom: 1px solid var(--rule);
+        padding: 8px 12px 8px 0;
+        text-align: left;
+    }
+
+    .more {
+        margin-top: clamp(48px, 6vw, 80px);
+        padding-top: 24px;
+        border-top: var(--rw) solid var(--rule);
+    }
+
+    .more p {
+        margin: 0 0 12px;
+        max-width: 56ch;
+    }
+
+    .name {
+        display: inline-block;
+        font-size: clamp(36px, 5vw, 64px);
+        text-decoration: none;
+        margin-bottom: 12px;
+    }
+
+    .name:hover {
+        color: var(--pc);
+    }
+</style>

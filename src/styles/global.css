@@ -1,0 +1,5 @@
+/*
+ * The style comes from Fondamenta, shared with the Rialto, Fabrio and Stratastax sites: tokens, element defaults and
+ * the shared classes. What belongs to buijs.dev alone goes below.
+ */
+@import '@buijs-dev/fondamenta/base.css';

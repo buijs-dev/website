@@ -1,0 +1,248 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Stack from '@buijs-dev/fondamenta/components/Stack.astro';
+import Cells from '../components/Cells.astro';
+import PostList from '../components/PostList.astro';
+import { projects, type Project } from '../data/projects';
+import { localePath, t, type Lang } from '../i18n/ui';
+import { getPosts } from '../lib/posts';
+
+interface Props {
+    lang: Lang;
+    project: Project;
+}
+const { lang, project: p } = Astro.props;
+const posts = (await getPosts(lang)).filter((post) => post.data.project === p.id);
+const below = projects.find((x) => x.layer === p.layer - 1);
+const above = projects.find((x) => x.layer === p.layer + 1);
+---
+
+<Base lang={lang} title={p.name} description={p.tagline[lang]}>
+    <PageHeader
+        lang={lang}
+        crumbs={[{ label: t(lang, 'nav.work'), href: localePath(lang, '/#work') }, { label: p.name }]}
+        stripe={p.colors.slice(1)}
+    >
+        <div class="intro" style={`--pc:${p.accent}`}>
+            <h1 class="display">{p.name}</h1>
+            <div>
+                <p class="tagline sub">{p.tagline[lang]}</p>
+                <a class="visit" href={p.url}>{p.host} ↗</a>
+            </div>
+            <Stack lang={lang} active={p.id} size="small" href={(id) => localePath(lang, `/work/${id}/`)} />
+        </div>
+    </PageHeader>
+
+    <main>
+        <section class="section gutter">
+            <div class="wrap cols">
+                <div class="body">
+                    {p.body[lang].map((para) => <p>{para}</p>)}
+                </div>
+                <aside>
+                    <h3>{t(lang, 'project.status')}</h3>
+                    <p class="sub">{p.status[lang]}</p>
+                    {
+                        p.slices && (
+                            <>
+                                <p class="slice-head">
+                                    <Cells current={p.slices.current} total={p.slices.names.length} />
+                                    <span>{p.slices.state[lang]}</span>
+                                </p>
+                                <ol class="slices" start="0">
+                                    {p.slices.names.map((name, i) => (
+                                        <li class:list={{ now: i === p.slices!.current, done: i < p.slices!.current }}>
+                                            {name[lang]}
+                                        </li>
+                                    ))}
+                                </ol>
+                            </>
+                        )
+                    }
+                    <h3>{t(lang, 'project.links')}</h3>
+                    <ul class="links">
+                        {
+                            p.links.map((l) => (
+                                <li>
+                                    <a href={l.url}>{l.label[lang]} ↗</a>
+                                </li>
+                            ))
+                        }
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section gutter">
+            <div class="wrap">
+                <div class="section-head"><h2>{t(lang, 'project.posts')} {p.name}</h2></div>
+                <PostList lang={lang} posts={posts} empty={t(lang, 'project.noPosts')} hideProject />
+            </div>
+        </section>
+
+        <nav class="section gutter neighbours" aria-label={t(lang, 'project.inStack')}>
+            <div class="wrap pair">
+                {
+                    below ? (
+                        <a href={localePath(lang, `/work/${below.id}/`)} style={`--pc:${below.accent}`}>
+                            <span class="sub">↓ {t(lang, 'project.below')}</span>
+                            <b class="display">{below.name}</b>
+                        </a>
+                    ) : (
+                        <span />
+                    )
+                }
+                {
+                    above && (
+                        <a class="up" href={localePath(lang, `/work/${above.id}/`)} style={`--pc:${above.accent}`}>
+                            <span class="sub">↑ {t(lang, 'project.above')}</span>
+                            <b class="display">{above.name}</b>
+                        </a>
+                    )
+                }
+            </div>
+        </nav>
+    </main>
+</Base>
+
+<style>
+    .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 28px clamp(32px, 6vw, 96px);
+        align-items: end;
+    }
+
+    .intro h1 {
+        grid-column: 1 / -1;
+    }
+
+    .role {
+        margin: 0 0 16px;
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: clamp(56px, 10vw, 148px);
+    }
+
+    .tagline {
+        font-size: 20px;
+        line-height: 1.45;
+        max-width: 40ch;
+        margin: 0 0 24px;
+    }
+
+    .visit {
+        font-weight: 650;
+        text-decoration: none;
+        border-bottom: 3px solid var(--pc);
+        padding-bottom: 2px;
+    }
+
+    .cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 96px);
+    }
+
+    .body p {
+        font-size: 20px;
+        line-height: 1.6;
+        margin: 0 0 1.1em;
+        max-width: 62ch;
+    }
+
+    aside h3 {
+        font-size: 18px;
+        margin: 0 0 8px;
+    }
+
+    aside h3:not(:first-child) {
+        margin-top: 32px;
+    }
+
+    aside p {
+        margin: 0 0 12px;
+    }
+
+    .slice-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 15px;
+    }
+
+    .slices {
+        margin: 0;
+        padding-left: 2.2em;
+        font-size: 15px;
+        color: var(--sub);
+    }
+
+    .slices li {
+        padding: 2px 0;
+    }
+
+    .slices .now {
+        color: var(--ink);
+        font-weight: 650;
+    }
+
+    .links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .links li {
+        border-top: var(--rw) solid var(--rule);
+    }
+
+    .links a {
+        display: block;
+        padding: 10px 0;
+        text-decoration: none;
+        font-weight: 550;
+    }
+
+    .links a:hover {
+        text-decoration: underline;
+    }
+
+    .pair {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+
+    .pair a {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .pair .up {
+        text-align: right;
+        margin-left: auto;
+    }
+
+    .pair b {
+        font-size: clamp(32px, 5vw, 64px);
+    }
+
+    .pair a:hover b {
+        color: var(--pc);
+    }
+
+    @media (max-width: 860px) {
+        .intro,
+        .cols {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>

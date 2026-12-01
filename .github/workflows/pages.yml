@@ -1,0 +1,21 @@
+name: Pages
+
+# Builds the site and deploys it to GitHub Pages at https://buijs.dev/ (public/CNAME).
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    uses: buijs-dev/ci-templates/.github/workflows/astro-pages.yml@main

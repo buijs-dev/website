@@ -1,0 +1,491 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Stack from '@buijs-dev/fondamenta/components/Stack.astro';
+import Cells from '../components/Cells.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { projectById, projects, type Project } from '../data/projects';
+import { contact, testimonials } from '../data/site';
+import { formatDate, localePath, t, type Lang } from '../i18n/ui';
+import { getPosts, postUrl } from '../lib/posts';
+
+/*
+ * Hero split in two: on the left the night field with name, tagline and the stack (each layer jumps to its row
+ * in Work); on the right the latest writing, the part that changes most. Below, Work: one wide row per project
+ * that starts with its layer and links to the project page.
+ */
+interface Props {
+    lang: Lang;
+}
+const { lang } = Astro.props;
+const rows = [...projects].sort((a, b) => b.layer - a.layer);
+const posts = (await getPosts(lang)).slice(0, 4);
+const featured = testimonials[0];
+const status = (p: Project) => (p.slices ? `${p.status[lang]} · ${p.slices.state[lang]}` : p.status[lang]);
+---
+
+<Base lang={lang}>
+    <header class="hero">
+        <div class="nav-area">
+            <Nav lang={lang} />
+        </div>
+
+        <div class="field field-area">
+            <div class="intro">
+                <h1 class="display name">Gillian<br />Buijs</h1>
+                <p class="tagline sub">{t(lang, 'hero.tagline')}</p>
+            </div>
+            <Stack lang={lang} href={(id) => `#work-${id}`} arrow="↓" />
+        </div>
+
+        <div class="side">
+            <div>
+                <div class="side-head">
+                    <h2>{t(lang, 'home.writing')}</h2>
+                    {posts.length > 0 && <a class="arrow-link" href={localePath(lang, '/blog/')}>{t(lang, 'home.allPosts')} →</a>}
+                </div>
+                {
+                    posts.length === 0 ? (
+                        <p class="sub empty">{t(lang, 'home.noPosts')}</p>
+                    ) : (
+                        <ol class="posts">
+                            {posts.map((post) => {
+                                const pr = post.data.project ? projectById(post.data.project) : undefined;
+                                return (
+                                    <li>
+                                        <a href={postUrl(post)}>
+                                            <b>
+                                                {post.data.title}
+                                                {post.data.draft && <em class="sub"> (draft)</em>}
+                                            </b>
+                                            <span class="sub">{post.data.description}</span>
+                                            <span class="post-meta sub">
+                                                {formatDate(lang, post.data.date)}
+                                                {pr && (
+                                                    <span class="chip" style={`--pc:${pr.accent}`}>
+                                                        {pr.name}
+                                                    </span>
+                                                )}
+                                            </span>
+                                        </a>
+                                    </li>
+                                );
+                            })}
+                        </ol>
+                    )
+                }
+            </div>
+            <figure class="quote">
+                <blockquote lang="en">“{featured.short}”</blockquote>
+                <figcaption class="sub">{featured.name}, {featured.role}</figcaption>
+            </figure>
+        </div>
+    </header>
+
+    <main>
+        <section class="section gutter" id="work">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>{t(lang, 'nav.work')}</h2>
+                </div>
+                <div class="rows">
+                    {
+                        rows.map((p) => (
+                            <article class="row" id={`work-${p.id}`} style={`--pc:${p.accent}`}>
+                                <span class="block" aria-hidden="true">
+                                    <i style={`background:${p.colors[0]}`} />
+                                    <i>
+                                        <b style={`background:${p.colors[1]}`} />
+                                        <b style={`background:${p.colors[2]}`} />
+                                        <b style={`background:${p.colors[3]}`} />
+                                    </i>
+                                </span>
+                                <div class="text">
+                                    <p class="role sub">{p.role[lang]}</p>
+                                    <h3>
+                                        <a class="stretch" href={localePath(lang, `/work/${p.id}/`)}>
+                                            {p.name}
+                                            <span class="go" aria-hidden="true">→</span>
+                                        </a>
+                                    </h3>
+                                    <p class="sub">{p.tagline[lang]}</p>
+                                </div>
+                                <div class="meta">
+                                    <span class="status sub">
+                                        {p.slices && <Cells current={p.slices.current} total={p.slices.names.length} />}
+                                        <span>{status(p)}</span>
+                                    </span>
+                                    <a class="ext" href={p.url}>
+                                        {p.host} ↗
+                                    </a>
+                                </div>
+                            </article>
+                        ))
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="section gutter">
+            <div class="wrap">
+                <div class="section-head"><h2>{t(lang, 'home.testimonials')}</h2></div>
+                <Testimonials />
+            </div>
+        </section>
+
+        <section class="section gutter" id="contact">
+            <div class="wrap contact">
+                <h2>{t(lang, 'home.contact')}</h2>
+                <p class="sub">{t(lang, 'home.contactText')}</p>
+                <a class="display mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+                <p class="elsewhere">
+                    <a class="arrow-link" href={contact.github}>GitHub ↗</a>
+                    <a class="arrow-link" href={contact.linkedin}>LinkedIn ↗</a>
+                </p>
+            </div>
+        </section>
+    </main>
+</Base>
+
+<style>
+    :global(html) {
+        scroll-behavior: smooth;
+    }
+
+    /* Hero */
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        grid-template-rows: auto 1fr;
+        grid-template-areas: 'field nav' 'field side';
+        min-height: min(calc(100svh - var(--family-h)), 940px);
+        border-bottom: var(--rw) solid var(--rule);
+    }
+
+    .nav-area {
+        grid-area: nav;
+        padding: calc(24px + env(safe-area-inset-top, 0px)) var(--gutter-r) 0 clamp(24px, 3.5vw, 56px);
+    }
+
+    .field-area {
+        grid-area: field;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(32px, 4vw, 56px);
+        justify-content: space-between;
+        padding: calc(clamp(28px, 4vw, 56px) + env(safe-area-inset-top, 0px)) clamp(24px, 3.5vw, 56px)
+            clamp(28px, 4vw, 56px) var(--gutter-l);
+    }
+
+    .intro {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(20px, 2.5vw, 32px);
+    }
+
+    .name {
+        font-size: clamp(54px, 7.4vw, 116px);
+    }
+
+    .tagline {
+        font-size: 18px;
+        line-height: 1.5;
+        max-width: 34ch;
+        margin: 0;
+    }
+
+    .side {
+        grid-area: side;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 40px;
+        padding: clamp(40px, 6vw, 88px) var(--gutter-r) clamp(28px, 4vw, 56px) clamp(24px, 3.5vw, 56px);
+    }
+
+    .side-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: var(--rw) solid var(--rule);
+    }
+
+    .side-head h2 {
+        font-size: clamp(30px, 3.4vw, 48px);
+    }
+
+    .empty {
+        font-size: 18px;
+        margin: 18px 0 0;
+    }
+
+    .posts {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .posts a {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px 0;
+        border-bottom: var(--rw) solid var(--rule);
+        text-decoration: none;
+        transition: padding 0.25s var(--ease);
+    }
+
+    .posts a:hover {
+        padding-left: 10px;
+    }
+
+    .posts b {
+        font-size: 20px;
+        font-weight: 650;
+        line-height: 1.3;
+    }
+
+    .posts em {
+        font-style: normal;
+        font-weight: 400;
+    }
+
+    .posts a:hover b {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .posts a > .sub {
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .post-meta {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        margin-top: 4px;
+    }
+
+    .quote {
+        margin: 0;
+        padding-top: 16px;
+        border-top: var(--rw) solid var(--rule);
+        font-size: 16px;
+    }
+
+    .quote blockquote {
+        margin: 0 0 6px;
+    }
+
+    .quote figcaption {
+        font-size: 14px;
+    }
+
+    /* Work */
+    .rows {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .row {
+        position: relative;
+        display: grid;
+        grid-template-columns: clamp(64px, 16vw, 220px) minmax(0, 1fr) minmax(0, auto);
+        gap: 12px clamp(20px, 3vw, 48px);
+        align-items: center;
+        padding: 20px 12px 20px 0;
+        border-top: var(--rw) solid var(--rule);
+        scroll-margin-top: 24px;
+        transition:
+            background 0.3s,
+            padding 0.3s var(--ease);
+    }
+
+    .row:last-child {
+        border-bottom: var(--rw) solid var(--rule);
+    }
+
+    .block {
+        align-self: stretch;
+        min-height: 84px;
+        display: grid;
+        grid-template-columns: 14% minmax(0, 1fr);
+        border-radius: 4px;
+        overflow: hidden;
+        transition: transform 0.35s var(--ease);
+    }
+
+    .block i {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .block b:nth-child(1),
+    .block b:nth-child(3) {
+        flex: 4;
+    }
+
+    .block b:nth-child(2) {
+        flex: 1.4;
+    }
+
+    .role {
+        margin: 0 0 4px;
+        font-size: 14px;
+    }
+
+    .row h3 {
+        font-size: clamp(30px, 4.4vw, 60px);
+        font-weight: 850;
+        line-height: 1;
+    }
+
+    .stretch {
+        text-decoration: none;
+    }
+
+    .stretch::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+
+    .stretch:focus-visible {
+        outline: none;
+    }
+
+    .go {
+        display: inline-block;
+        font-size: 0.6em;
+        margin-left: 0.2em;
+        vertical-align: 0.15em;
+        opacity: 0;
+        transform: translateX(-8px);
+        transition:
+            opacity 0.25s,
+            transform 0.3s var(--ease);
+    }
+
+    .text p:last-child {
+        margin: 10px 0 0;
+        max-width: 56ch;
+    }
+
+    .meta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        text-align: right;
+    }
+
+    .status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 14px;
+    }
+
+    .ext {
+        position: relative;
+        z-index: 1;
+        font-size: 14px;
+        color: var(--sub);
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .ext:hover {
+        color: var(--ink);
+        text-decoration: underline;
+    }
+
+    /* Hover, keyboard focus, and arriving from a layer in the hero (#work-<id>). */
+    .row:hover,
+    .row:has(.stretch:focus-visible),
+    .row:target {
+        padding-left: 12px;
+        background: color-mix(in srgb, var(--pc) 7%, var(--paper));
+    }
+
+    .row:has(.stretch:focus-visible) {
+        outline: 2px solid var(--pc);
+        outline-offset: 2px;
+    }
+
+    .row:hover h3,
+    .row:target h3 {
+        color: var(--pc);
+    }
+
+    .row:hover .block {
+        transform: translateX(6px);
+    }
+
+    .row:hover .go,
+    .row:has(.stretch:focus-visible) .go {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Contact */
+    .contact .sub {
+        font-size: 19px;
+        margin: 16px 0 28px;
+    }
+
+    .mail {
+        display: inline-block;
+        font-size: clamp(30px, 6.4vw, 92px);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        border-bottom: 4px solid var(--ink);
+        padding-bottom: 4px;
+    }
+
+    .mail:hover {
+        border-color: #2563eb;
+    }
+
+    .elsewhere {
+        display: flex;
+        gap: 24px;
+        margin-top: 32px;
+    }
+
+    @media (max-width: 860px) {
+        .hero {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto;
+            grid-template-areas: 'nav' 'field' 'side';
+            min-height: 0;
+        }
+
+        .nav-area {
+            padding: calc(20px + env(safe-area-inset-top, 0px)) var(--gutter-r) 20px var(--gutter-l);
+        }
+
+        .field-area {
+            padding: 40px var(--gutter-r) 36px var(--gutter-l);
+        }
+
+        .side {
+            padding: 40px var(--gutter-r) 36px var(--gutter-l);
+        }
+
+        .row {
+            grid-template-columns: 64px minmax(0, 1fr);
+        }
+
+        .meta {
+            grid-column: 2;
+            align-items: flex-start;
+            text-align: left;
+        }
+    }
+</style>

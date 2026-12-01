@@ -1,0 +1,93 @@
+---
+import { localePath, otherLang, t, type Lang } from '../i18n/ui';
+
+interface Props {
+    lang: Lang;
+    /** Same page in the other language; defaults to the same path with or without /nl. */
+    alternate?: string;
+}
+
+const { lang } = Astro.props;
+const other = otherLang(lang);
+const path = Astro.url.pathname;
+const alternate = Astro.props.alternate ?? localePath(other, path.replace(/^\/nl(\/|$)/, '/'));
+const items = [
+    { href: localePath(lang, '/#work'), label: t(lang, 'nav.work'), match: '/work/' },
+    { href: localePath(lang, '/blog/'), label: t(lang, 'nav.blog'), match: '/blog/' },
+    { href: localePath(lang, '/about/'), label: t(lang, 'nav.about'), match: '/about/' },
+    { href: localePath(lang, '/#contact'), label: t(lang, 'nav.contact'), match: '#' },
+];
+---
+
+<nav class="nav" aria-label="Main">
+    <div class="links">
+        {
+            items.map((i) => (
+                <a href={i.href} aria-current={path.includes(i.match) ? 'page' : undefined}>
+                    {i.label}
+                </a>
+            ))
+        }
+        <a class="pill" href={alternate} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+    </div>
+</nav>
+
+<style>
+    .nav {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px 20px;
+        flex-wrap: wrap;
+        font-size: 15px;
+        font-weight: 550;
+    }
+
+    .links {
+        display: flex;
+        align-items: center;
+        gap: 6px 18px;
+        flex-wrap: wrap;
+    }
+
+    .links a {
+        text-decoration: none;
+        padding-block: 6px;
+    }
+
+    .links a:not(.pill):hover,
+    .links a[aria-current='page'] {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        text-decoration-thickness: 1.5px;
+    }
+
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 38px;
+        min-height: 32px;
+        padding: 4px 10px !important;
+        border: var(--rw) solid currentColor;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 13px;
+        color: var(--sub);
+        background: none;
+        cursor: pointer;
+    }
+
+    .pill:hover {
+        color: inherit;
+    }
+
+    :global(.field) .pill {
+        color: var(--fsub);
+    }
+
+    :global(.field) .pill:hover {
+        color: var(--fink);
+    }
+</style>
+

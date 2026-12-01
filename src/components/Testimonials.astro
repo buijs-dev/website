@@ -1,0 +1,44 @@
+---
+import { testimonials } from '../data/site';
+---
+
+<div class="quotes">
+    {
+        testimonials.map((q) => (
+            <figure>
+                <blockquote lang="en">“{q.quote}”</blockquote>
+                <figcaption>
+                    <b>{q.name}</b>
+                    <span class="sub">{q.role}</span>
+                </figcaption>
+            </figure>
+        ))
+    }
+</div>
+
+<style>
+    .quotes {
+        columns: 2 22em;
+        column-gap: clamp(24px, 4vw, 64px);
+    }
+
+    figure {
+        break-inside: avoid;
+        margin: 0 0 clamp(28px, 3vw, 40px);
+        padding-top: 16px;
+        border-top: var(--rw) solid var(--rule);
+    }
+
+    blockquote {
+        margin: 0 0 14px;
+        font-size: 19px;
+        line-height: 1.5;
+        max-width: 60ch;
+    }
+
+    figcaption {
+        display: flex;
+        flex-direction: column;
+        font-size: 15px;
+    }
+</style>

@@ -1,0 +1,13 @@
+---
+import Post from '../../../views/Post.astro';
+import { getPosts, splitId } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+    const posts = await getPosts('nl');
+    return posts.map((post) => ({ params: { slug: splitId(post.id).slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+---
+
+<Post lang="nl" post={post} />

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Base lang="en" title="404" alternate="/nl/">
+    <PageHeader lang="en" alternate="/nl/">
+        <h1 class="display">404</h1>
+        <p class="sub">This page doesn’t exist. <span lang="nl">Deze pagina bestaat niet.</span></p>
+        <p><a class="arrow-link" href="/">Back home</a> · <a class="arrow-link" href="/nl/" lang="nl">Terug naar home</a></p>
+    </PageHeader>
+</Base>
+
+<style>
+    h1 {
+        font-size: clamp(80px, 16vw, 220px);
+    }
+    p {
+        font-size: 20px;
+    }
+</style>
