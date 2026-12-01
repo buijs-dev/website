@@ -34,7 +34,7 @@ const alternate = translation ? postUrl(translation) : localePath(otherLang(lang
                 )
             }
             <time datetime={post.data.date.toISOString()}>{formatDate(lang, post.data.date)}</time>
-            <span>{readingMinutes(post)} min</span>
+            <span>{t(lang, 'post.minutes', { minutes: readingMinutes(post) })}</span>
             {translation && <a href={alternate} hreflang={otherLang(lang)}>{t(lang, 'blog.translation')}</a>}
         </div>
         <h1>{post.data.title}</h1>
@@ -49,9 +49,7 @@ const alternate = translation ? postUrl(translation) : localePath(otherLang(lang
         {
             project && (
                 <aside class="wrap more" style={`--pc:${project.accent}`}>
-                    <p class="sub">
-                        {t(lang, 'blog.more')} {project.name}
-                    </p>
+                    <p class="sub">{t(lang, 'blog.more', { project: project.name })}</p>
                     <a class="display name" href={localePath(lang, `/work/${project.id}/`)}>
                         {project.name}
                     </a>

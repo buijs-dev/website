@@ -38,7 +38,7 @@ const above = projects.find((x) => x.layer === p.layer + 1);
         <section class="section gutter">
             <div class="wrap cols">
                 <div class="body">
-                    {p.body[lang].map((para) => <p>{para}</p>)}
+                    {p.body.map((para) => <p>{para[lang]}</p>)}
                 </div>
                 <aside>
                     <h3>{t(lang, 'project.status')}</h3>
@@ -47,7 +47,7 @@ const above = projects.find((x) => x.layer === p.layer + 1);
                         p.slices && (
                             <>
                                 <p class="slice-head">
-                                    <Cells current={p.slices.current} total={p.slices.names.length} />
+                                    <Cells lang={lang} current={p.slices.current} total={p.slices.names.length} />
                                     <span>{p.slices.state[lang]}</span>
                                 </p>
                                 <ol class="slices" start="0">
@@ -76,7 +76,7 @@ const above = projects.find((x) => x.layer === p.layer + 1);
 
         <section class="section gutter">
             <div class="wrap">
-                <div class="section-head"><h2>{t(lang, 'project.posts')} {p.name}</h2></div>
+                <div class="section-head"><h2>{t(lang, 'project.posts', { project: p.name })}</h2></div>
                 <PostList lang={lang} posts={posts} empty={t(lang, 'project.noPosts')} hideProject />
             </div>
         </section>

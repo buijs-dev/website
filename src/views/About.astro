@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Testimonials from '../components/Testimonials.astro';
-import { contact } from '../data/site';
+import { about, contact } from '../cms';
 import { t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -11,51 +11,13 @@ interface Props {
 const { lang } = Astro.props;
 
 const copy = {
-    en: {
-        intro: 'Software engineer from the Netherlands. Backend, frontend, mobile, and the tooling in between.',
-        story: [
-            'I started out as a software tester when I was 18. Manual testing wasn’t something I enjoyed much, so I soon moved to test automation and performance testing: building solutions that made testing easier and more efficient.',
-            'After a few years of that I wanted to do more, create more. I already knew how to code from test automation, so I started working as a freelance software developer. In 2021 I moved more into mobile development.',
-            'These days most of my time goes into one stack: Rialto, an open specification for contract-driven applications; Fabrio, the framework that generates Kotlin services and Flutter clients from it; and Stratastax, the board game app that proves it works.',
-        ],
-        doHead: 'What I can do for you',
-        do: [
-            'Freelance project work, remote or on location',
-            'Set up the technical environment of your startup',
-            'Build your app for iOS and Android',
-            'Performance test your application',
-        ],
-        toolsHead: 'Tools I love',
-        tools: [
-            ['Backend', 'Kotlin, Java, Dart · Quarkus, PostgreSQL'],
-            ['Frontend', 'React, Angular'],
-            ['Mobile', 'Flutter, Kotlin Multiplatform'],
-            ['Performance', 'Gatling, JMeter'],
-        ],
-    },
-    nl: {
-        intro: 'Software engineer uit Nederland. Backend, frontend, mobile en de tooling daartussen.',
-        story: [
-            'Ik begon als softwaretester toen ik 18 was. Handmatig testen vond ik niet zo leuk, dus ik stapte al snel over op testautomatisering en performancetesten: oplossingen bouwen die testen makkelijker en efficiënter maken.',
-            'Na een paar jaar wilde ik meer doen, meer maken. Programmeren kon ik al dankzij de testautomatisering, dus ik ging aan de slag als freelance softwareontwikkelaar. In 2021 ben ik me meer op mobile development gaan richten.',
-            'Tegenwoordig gaat de meeste tijd naar één stack: Rialto, een open specificatie voor contract-gedreven applicaties; Fabrio, het framework dat er Kotlin-services en Flutter-clients mee genereert; en Stratastax, de bordspel-app die bewijst dat het werkt.',
-        ],
-        doHead: 'Wat ik voor je kan doen',
-        do: [
-            'Freelance projectwerk, op afstand of op locatie',
-            'De technische omgeving van je startup opzetten',
-            'Je app bouwen voor iOS en Android',
-            'Je applicatie performancetesten',
-        ],
-        toolsHead: 'Tools waar ik van houd',
-        tools: [
-            ['Backend', 'Kotlin, Java, Dart · Quarkus, PostgreSQL'],
-            ['Frontend', 'React, Angular'],
-            ['Mobile', 'Flutter, Kotlin Multiplatform'],
-            ['Performance', 'Gatling, JMeter'],
-        ],
-    },
-}[lang];
+    intro: about.intro[lang],
+    story: about.story.map((p) => p[lang]),
+    doHead: about.doHead[lang],
+    do: about.do.map((d) => d[lang]),
+    toolsHead: about.toolsHead[lang],
+    tools: about.tools.map((tool) => [tool.label[lang], tool.value[lang]]),
+};
 ---
 
 <Base lang={lang} title={t(lang, 'about.title')} description={copy.intro}>

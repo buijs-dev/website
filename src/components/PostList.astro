@@ -1,6 +1,6 @@
 ---
 import { projectById } from '../data/projects';
-import { formatDate, type Lang } from '../i18n/ui';
+import { formatDate, t, type Lang } from '../i18n/ui';
 import { postUrl, readingMinutes, type Post } from '../lib/posts';
 
 interface Props {
@@ -29,7 +29,7 @@ const { lang, posts, empty, hideProject = false } = Astro.props;
                             <span class="text">
                                 <b>
                                     {post.data.title}
-                                    {post.data.draft && <em> (draft)</em>}
+                                    {post.data.draft && <em> {t(lang, 'post.draft')}</em>}
                                 </b>
                                 <span class="sub">{post.data.description}</span>
                             </span>
@@ -39,7 +39,7 @@ const { lang, posts, empty, hideProject = false } = Astro.props;
                                         {project.name}
                                     </span>
                                 )}
-                                <span class="sub">{readingMinutes(post)} min</span>
+                                <span class="sub">{t(lang, 'post.minutes', { minutes: readingMinutes(post) })}</span>
                             </span>
                         </a>
                     </li>

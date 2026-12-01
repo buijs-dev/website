@@ -1,0 +1,41 @@
+# The About page. The heading itself is `about.title` in ui.yaml.
+
+intro:
+  en: Software engineer from the Netherlands. Backend, frontend, mobile, and the tooling in between.
+  nl: Software engineer uit Nederland. Backend, frontend, mobile en de tooling daartussen.
+
+story:
+  - en: "I started out as a software tester when I was 18. Manual testing wasn’t something I enjoyed much, so I soon moved to test automation and performance testing: building solutions that made testing easier and more efficient."
+    nl: "Ik begon als softwaretester toen ik 18 was. Handmatig testen vond ik niet zo leuk, dus ik stapte al snel over op testautomatisering en performancetesten: oplossingen bouwen die testen makkelijker en efficiënter maken."
+  - en: After a few years of that I wanted to do more, create more. I already knew how to code from test automation, so I started working as a freelance software developer. In 2021 I moved more into mobile development.
+    nl: Na een paar jaar wilde ik meer doen, meer maken. Programmeren kon ik al dankzij de testautomatisering, dus ik ging aan de slag als freelance softwareontwikkelaar. In 2021 ben ik me meer op mobile development gaan richten.
+  - en: "These days most of my time goes into one stack: Rialto, an open specification for contract-driven applications; Fabrio, the framework that generates Kotlin services and Flutter clients from it; and Stratastax, the board game app that proves it works."
+    nl: "Tegenwoordig gaat de meeste tijd naar één stack: Rialto, een open specificatie voor contract-gedreven applicaties; Fabrio, het framework dat er Kotlin-services en Flutter-clients mee genereert; en Stratastax, de bordspel-app die bewijst dat het werkt."
+
+doHead:
+  en: What I can do for you
+  nl: Wat ik voor je kan doen
+
+do:
+  - en: Freelance project work, remote or on location
+    nl: Freelance projectwerk, op afstand of op locatie
+  - en: Set up the technical environment of your startup
+    nl: De technische omgeving van je startup opzetten
+  - en: Build your app for iOS and Android
+    nl: Je app bouwen voor iOS en Android
+  - en: Performance test your application
+    nl: Je applicatie performancetesten
+
+toolsHead:
+  en: Tools I love
+  nl: Tools waar ik van houd
+
+tools:
+  - label: { en: Backend, nl: Backend }
+    value: { en: "Kotlin, Java, Dart · Quarkus, PostgreSQL", nl: "Kotlin, Java, Dart · Quarkus, PostgreSQL" }
+  - label: { en: Frontend, nl: Frontend }
+    value: { en: "Vue, Angular", nl: "Vue, Angular" }
+  - label: { en: Mobile, nl: Mobile }
+    value: { en: "Flutter, Kotlin Multiplatform", nl: "Flutter, Kotlin Multiplatform" }
+  - label: { en: Performance, nl: Performance }
+    value: { en: "Gatling, JMeter", nl: "Gatling, JMeter" }

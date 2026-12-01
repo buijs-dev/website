@@ -23,7 +23,7 @@ const used = projects.filter((p) => posts.some((post) => post.data.project === p
         <div class="wrap">
             {
                 used.length > 1 && (
-                    <div class="filters" role="group" data-filters>
+                    <div class="filters" role="group" aria-label={t(lang, 'blog.filter')} data-filters>
                         <button type="button" aria-pressed="true" data-filter="">
                             {t(lang, 'blog.all')}
                         </button>

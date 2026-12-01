@@ -1,0 +1,148 @@
+# Interface text: headings, labels, buttons, meta. Every key has an `en` and an `nl` value.
+# A new key also needs a line in `uiKeys` in ./index.ts. Placeholders like {project} are filled in by the code.
+
+# Site
+site.name:
+  en: Gillian Buijs
+  nl: Gillian Buijs
+site.title:
+  en: Gillian Buijs · Software engineer
+  nl: Gillian Buijs · Software engineer
+site.titleSuffix:
+  en: "{title} · Gillian Buijs"
+  nl: "{title} · Gillian Buijs"
+site.description:
+  en: Gillian Buijs, software engineer. Building Rialto, Fabrio and Stratastax.
+  nl: Gillian Buijs, software engineer. Bouwt aan Rialto, Fabrio en Stratastax.
+family.label:
+  en: buijs.dev and its projects
+  nl: buijs.dev en de projecten
+
+# Navigation
+nav.label:
+  en: Main
+  nl: Hoofdmenu
+nav.work:
+  en: Work
+  nl: Werk
+nav.blog:
+  en: Blog
+  nl: Blog
+nav.about:
+  en: About
+  nl: Over
+nav.contact:
+  en: Contact
+  nl: Contact
+crumb.home:
+  en: Home
+  nl: Home
+crumb.label:
+  en: You are here
+  nl: Je bent hier
+
+# Home
+hero.tagline:
+  en: "Software engineer from the Netherlands. I build a stack from the ground up: an open specification, a framework on top and an app that proves it."
+  nl: "Software engineer uit Nederland. Ik bouw een stack van onderaf: een open specificatie, een framework erop en een app die het bewijst."
+home.writing:
+  en: Writing
+  nl: Teksten
+home.allPosts:
+  en: All posts
+  nl: Alle posts
+home.noPosts:
+  en: The first posts about Rialto, Fabrio and Stratastax are on their way.
+  nl: De eerste posts over Rialto, Fabrio en Stratastax komen eraan.
+home.testimonials:
+  en: What colleagues say
+  nl: Wat collega’s zeggen
+home.contact:
+  en: Let’s talk
+  nl: Even praten?
+home.contactText:
+  en: Freelance work, a question about Rialto or just a chat about board games.
+  nl: Freelance werk, een vraag over Rialto of gewoon een gesprek over bordspellen.
+
+# Contact links (home and footer)
+contact.github:
+  en: GitHub
+  nl: GitHub
+contact.linkedin:
+  en: LinkedIn
+  nl: LinkedIn
+footer.rss:
+  en: RSS
+  nl: RSS
+
+# Project pages
+project.status:
+  en: Status
+  nl: Status
+project.links:
+  en: Links
+  nl: Links
+project.posts:
+  en: Posts about {project}
+  nl: Posts over {project}
+project.noPosts:
+  en: No posts yet.
+  nl: Nog geen posts.
+project.slices:
+  en: On the way to 1.0.0
+  nl: Op weg naar 1.0.0
+project.slice:
+  en: Slice {current} of {last}
+  nl: Slice {current} van {last}
+project.inStack:
+  en: In the stack
+  nl: In de stack
+project.below:
+  en: Builds on
+  nl: Bouwt op
+project.above:
+  en: Used by
+  nl: Gebruikt door
+
+# Blog
+blog.title:
+  en: Blog
+  nl: Blog
+blog.intro:
+  en: Notes from building Rialto, Fabrio and Stratastax.
+  nl: Aantekeningen bij het bouwen van Rialto, Fabrio en Stratastax.
+blog.filter:
+  en: Filter by project
+  nl: Filter op project
+blog.all:
+  en: All
+  nl: Alles
+blog.more:
+  en: More about {project}
+  nl: Meer over {project}
+# Deliberately in the other language: it points to the translation.
+blog.translation:
+  en: Lees in het Nederlands
+  nl: Read in English
+blog.rss:
+  en: Gillian Buijs
+  nl: Gillian Buijs
+post.draft:
+  en: (draft)
+  nl: (concept)
+post.minutes:
+  en: "{minutes} min"
+  nl: "{minutes} min"
+
+# About
+about.title:
+  en: About
+  nl: Over mij
+
+# 404 (one page shows both languages)
+notfound.title:
+  en: This page doesn’t exist.
+  nl: Deze pagina bestaat niet.
+notfound.back:
+  en: Back home
+  nl: Terug naar home

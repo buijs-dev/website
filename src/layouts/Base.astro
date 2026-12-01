@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import FamilyBar from '@buijs-dev/fondamenta/components/FamilyBar.astro';
-import { contact } from '../data/site';
+import { contact } from '../cms';
 import { localePath, otherLang, t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -16,7 +16,7 @@ const { lang, title, description = t(lang, 'site.description') } = Astro.props;
 const path = Astro.url.pathname;
 const stripped = path.replace(/^\/nl(\/|$)/, '/');
 const alternate = Astro.props.alternate ?? localePath(otherLang(lang), stripped);
-const fullTitle = title ? `${title} · Gillian Buijs` : 'Gillian Buijs · Software engineer';
+const fullTitle = title ? t(lang, 'site.titleSuffix', { title }) : t(lang, 'site.title');
 const canonical = new URL(path, Astro.site);
 const enUrl = new URL(lang === 'en' ? path : alternate, Astro.site);
 const nlUrl = new URL(lang === 'nl' ? path : alternate, Astro.site);
@@ -33,7 +33,7 @@ const nlUrl = new URL(lang === 'nl' ? path : alternate, Astro.site);
         <link rel="alternate" hreflang="en" href={enUrl} />
         <link rel="alternate" hreflang="nl" href={nlUrl} />
         <link rel="alternate" hreflang="x-default" href={enUrl} />
-        <link rel="alternate" type="application/rss+xml" title="Gillian Buijs" href={localePath(lang, '/rss.xml')} />
+        <link rel="alternate" type="application/rss+xml" title={t(lang, 'blog.rss')} href={localePath(lang, '/rss.xml')} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
@@ -47,11 +47,11 @@ const nlUrl = new URL(lang === 'nl' ? path : alternate, Astro.site);
         <slot />
         <footer class="footer field gutter">
             <div class="wrap row">
-                <span class="name">Gillian Buijs</span>
+                <span class="name">{t(lang, 'site.name')}</span>
                 <span class="links">
                     <a href={`mailto:${contact.email}`}>{contact.email}</a>
-                    <a href={contact.github}>GitHub</a>
-                    <a href={contact.linkedin}>LinkedIn</a>
+                    <a href={contact.github}>{t(lang, 'contact.github')}</a>
+                    <a href={contact.linkedin}>{t(lang, 'contact.linkedin')}</a>
                     <a href={localePath(lang, '/rss.xml')}>{t(lang, 'footer.rss')}</a>
                 </span>
             </div>

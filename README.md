@@ -17,18 +17,35 @@ npm run build    # type check + static site in dist/
 
 ## Where things live
 
+All text on the site lives in `src/cms/`, as YAML:
+
 | What | Where |
 |---|---|
-| What buijs.dev tells about the projects: story, status, links, slices | `src/data/projects.ts` |
-| Who the projects are: names, colours, sites, taglines | `@buijs-dev/fondamenta` (website-style) |
-| Testimonials and contact details | `src/data/site.ts` |
-| Interface texts in English and Dutch | `src/i18n/ui.ts` |
+| Headings, labels, buttons, navigation, page titles, 404 | `src/cms/ui.yaml` |
+| The About page | `src/cms/about.yaml` |
+| What buijs.dev tells about the projects: story, status, links, slices | `src/cms/projects.yaml` |
+| Contact details and testimonials | `src/cms/site.yaml` |
+| Blog posts | `src/content/blog/` (see below) |
+| Who the projects are: names, roles, colours, sites, taglines | `@buijs-dev/fondamenta` (website-style) |
 | Pages (one view per page type, shared by both languages) | `src/views/` |
 | Routes | `src/pages/` and `src/pages/nl/` |
 | Colours, type, the family bar and the stack | `@buijs-dev/fondamenta` (website-style) |
 | Styles that belong to buijs.dev alone | `src/styles/global.css` |
 
-When a slice is done, change `slices.current` (and `state`) of the project in `src/data/projects.ts`.
+Every translatable text has its English and Dutch version side by side:
+
+```yaml
+home.writing:
+  en: Writing
+  nl: Schrijfsels
+```
+
+`src/cms/index.ts` checks the files when the site builds: a missing `en` or `nl`, an unknown field or a broken URL
+fails the build and names the key. A new key in `ui.yaml` also needs a line in `uiKeys` in `src/cms/index.ts`; the
+code then uses it as `t(lang, 'the.key')`. Texts like `Posts about {project}` have placeholders the code fills in.
+Testimonials are shown in their original English on both languages.
+
+When a slice is done, change `slices.current` (and `state`) of the project in `src/cms/projects.yaml`.
 
 ## Writing a post
 
@@ -49,6 +66,6 @@ Text…
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds and deploys to GitHub Pages on every push to `master`, with the shared
+`.github/workflows/pages.yml` builds and deploys to GitHub Pages on every push to `develop`, with the shared
 `buijs-dev/ci-templates` Astro workflow. In the repository settings, Pages must use **GitHub Actions** as its source.
 `public/CNAME` keeps the domain on buijs.dev.

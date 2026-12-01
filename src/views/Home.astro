@@ -5,7 +5,7 @@ import Stack from '@buijs-dev/fondamenta/components/Stack.astro';
 import Cells from '../components/Cells.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { projectById, projects, type Project } from '../data/projects';
-import { contact, testimonials } from '../data/site';
+import { contact } from '../cms';
 import { formatDate, localePath, t, type Lang } from '../i18n/ui';
 import { getPosts, postUrl } from '../lib/posts';
 
@@ -20,7 +20,8 @@ interface Props {
 const { lang } = Astro.props;
 const rows = [...projects].sort((a, b) => b.layer - a.layer);
 const posts = (await getPosts(lang)).slice(0, 4);
-const featured = testimonials[0];
+const [firstName, ...rest] = t(lang, 'site.name').split(' ');
+const lastName = rest.join(' ');
 const status = (p: Project) => (p.slices ? `${p.status[lang]} · ${p.slices.state[lang]}` : p.status[lang]);
 ---
 
@@ -32,7 +33,7 @@ const status = (p: Project) => (p.slices ? `${p.status[lang]} · ${p.slices.stat
 
         <div class="field field-area">
             <div class="intro">
-                <h1 class="display name">Gillian<br />Buijs</h1>
+                <h1 class="display name">{firstName}<br />{lastName}</h1>
                 <p class="tagline sub">{t(lang, 'hero.tagline')}</p>
             </div>
             <Stack lang={lang} href={(id) => `#work-${id}`} arrow="↓" />
@@ -56,7 +57,7 @@ const status = (p: Project) => (p.slices ? `${p.status[lang]} · ${p.slices.stat
                                         <a href={postUrl(post)}>
                                             <b>
                                                 {post.data.title}
-                                                {post.data.draft && <em class="sub"> (draft)</em>}
+                                                {post.data.draft && <em class="sub"> {t(lang, 'post.draft')}</em>}
                                             </b>
                                             <span class="sub">{post.data.description}</span>
                                             <span class="post-meta sub">
@@ -75,10 +76,6 @@ const status = (p: Project) => (p.slices ? `${p.status[lang]} · ${p.slices.stat
                     )
                 }
             </div>
-            <figure class="quote">
-                <blockquote lang="en">“{featured.short}”</blockquote>
-                <figcaption class="sub">{featured.name}, {featured.role}</figcaption>
-            </figure>
         </div>
     </header>
 
@@ -112,7 +109,7 @@ const status = (p: Project) => (p.slices ? `${p.status[lang]} · ${p.slices.stat
                                 </div>
                                 <div class="meta">
                                     <span class="status sub">
-                                        {p.slices && <Cells current={p.slices.current} total={p.slices.names.length} />}
+                                        {p.slices && <Cells lang={lang} current={p.slices.current} total={p.slices.names.length} />}
                                         <span>{status(p)}</span>
                                     </span>
                                     <a class="ext" href={p.url}>
@@ -139,8 +136,8 @@ const status = (p: Project) => (p.slices ? `${p.status[lang]} · ${p.slices.stat
                 <p class="sub">{t(lang, 'home.contactText')}</p>
                 <a class="display mail" href={`mailto:${contact.email}`}>{contact.email}</a>
                 <p class="elsewhere">
-                    <a class="arrow-link" href={contact.github}>GitHub ↗</a>
-                    <a class="arrow-link" href={contact.linkedin}>LinkedIn ↗</a>
+                    <a class="arrow-link" href={contact.github}>{t(lang, 'contact.github')} ↗</a>
+                    <a class="arrow-link" href={contact.linkedin}>{t(lang, 'contact.linkedin')} ↗</a>
                 </p>
             </div>
         </section>
@@ -268,21 +265,6 @@ const status = (p: Project) => (p.slices ? `${p.status[lang]} · ${p.slices.stat
         flex-wrap: wrap;
         font-size: 14px;
         margin-top: 4px;
-    }
-
-    .quote {
-        margin: 0;
-        padding-top: 16px;
-        border-top: var(--rw) solid var(--rule);
-        font-size: 16px;
-    }
-
-    .quote blockquote {
-        margin: 0 0 6px;
-    }
-
-    .quote figcaption {
-        font-size: 14px;
     }
 
     /* Work */
