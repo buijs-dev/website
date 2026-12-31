@@ -4,7 +4,6 @@ description: Why I'd rather get a compile error than a mapper that quietly lies,
 date: 2026-12-08
 project: rialto
 audience: [developers]
-draft: true
 ---
 
 Writing code is fun. Writing the same code over and over is not. That code I'd rather generate. Not because I'm lazy,

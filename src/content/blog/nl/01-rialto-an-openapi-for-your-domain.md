@@ -4,7 +4,6 @@ description: Waarom ik liever een compile error krijg dan een mapper die stillet
 date: 2026-12-08
 project: rialto
 audience: [developers]
-draft: true
 ---
 
 Code schrijven is leuk. Repetitieve code schrijven is niet leuk. Die genereer ik liever. Niet uit luiheid, maar omdat
