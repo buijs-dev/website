@@ -56,7 +56,12 @@ sources:
   db:  {kind: sql, path: "db/migration/*.sql", dialect: postgresql}
 
 mappings:
-  - {source: api#/components/schemas/Shipment, target: Shipment, direction: both}
+  - source: api#/components/schemas/Shipment
+    target: Shipment
+    direction: both
+    properties:
+      id: {source: id}
+      note: {source: note}
 
 storage:
   Shipment:
