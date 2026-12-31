@@ -133,6 +133,21 @@ post.draft:
 post.minutes:
   en: "{minutes} min"
   nl: "{minutes} min"
+post.audience:
+  en: For {audience}
+  nl: Voor {audience}
+audience.developers:
+  en: developers
+  nl: developers
+audience.contributors:
+  en: spec contributors
+  nl: bijdragers aan de spec
+audience.clients:
+  en: clients
+  nl: opdrachtgevers
+audience.gamers:
+  en: board gamers
+  nl: bordspelers
 
 # About
 about.title:

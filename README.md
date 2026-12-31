@@ -50,7 +50,8 @@ When a slice is done, change `slices.current` (and `state`) of the project in `s
 ## Writing a post
 
 Add a Markdown file to `src/content/blog/en/` and/or `src/content/blog/nl/`. A translation uses the same file name,
-so the two versions link to each other.
+so the two versions link to each other. A number in front of the name (`01-my-post.md`) only keeps the files in order;
+the URL leaves it out (`/blog/my-post/`).
 
 ```md
 ---
@@ -58,6 +59,7 @@ title: Why Rialto points into OpenAPI instead of repeating it
 description: One sentence for lists, RSS and search engines.
 date: 2026-12-01
 project: rialto      # rialto | fabrio | stratastax, optional
+audience: [developers]  # developers | contributors | clients | gamers, optional; shown as "For …"
 draft: true          # visible only in npm run dev
 ---
 

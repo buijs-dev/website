@@ -16,6 +16,13 @@ const project = post.data.project ? projectById(post.data.project) : undefined;
 const { slug } = splitId(post.id);
 const translation = (await getPosts(otherLang(lang))).find((p) => splitId(p.id).slug === slug);
 const alternate = translation ? postUrl(translation) : localePath(otherLang(lang), '/blog/');
+const audience = post.data.audience.length
+    ? t(lang, 'post.audience', {
+          audience: new Intl.ListFormat(lang, { type: 'conjunction' }).format(
+              post.data.audience.map((a) => t(lang, `audience.${a}`)),
+          ),
+      })
+    : undefined;
 ---
 
 <Base lang={lang} title={post.data.title} description={post.data.description} alternate={alternate}>
@@ -33,6 +40,7 @@ const alternate = translation ? postUrl(translation) : localePath(otherLang(lang
                     </a>
                 )
             }
+            {audience && <span>{audience}</span>}
             <time datetime={post.data.date.toISOString()}>{formatDate(lang, post.data.date)}</time>
             <span>{t(lang, 'post.minutes', { minutes: readingMinutes(post) })}</span>
             {translation && <a href={alternate} hreflang={otherLang(lang)}>{t(lang, 'blog.translation')}</a>}

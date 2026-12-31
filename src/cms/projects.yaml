@@ -49,8 +49,8 @@ projects:
       - label: { en: Fabrio Dart on GitHub, nl: Fabrio Dart op GitHub }
         url: https://github.com/buijs-dev/fabrio-dart
     slices:
-      current: 0
-      state: { en: Slice 0 · in review, nl: Slice 0 · in review }
+      current: 2
+      state: { en: Slice 2 · in progress, nl: Slice 2 · in uitvoering }
       names: *specSlices
 
   rialto:
@@ -68,6 +68,6 @@ projects:
       - label: { en: GitHub, nl: GitHub }
         url: https://github.com/buijs-dev/rialto-spec
     slices:
-      current: 0
-      state: { en: Slice 0 · foundation, nl: Slice 0 · fundament }
+      current: 2
+      state: { en: Slice 2 · in progress, nl: Slice 2 · in uitvoering }
       names: *specSlices
